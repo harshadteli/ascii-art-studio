@@ -1,7 +1,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --scene-wallpaper: url("https://i.pinimg.com/originals/a8/5b/d3/a85bd3b49927ee9f9f8afec4d0a8f5a9.gif");
+  --scene-wallpaper: url("https://media.istockphoto.com/id/2206998436/vector/outer-space-background-with-glowing-bright-stars.jpg?s=612x612&w=0&k=20&c=p6gFEjOad8YmV3X0taj2jOkZXFSRSYcoBvpcaIe71Dk=");
 }
 
 html, body {
@@ -18,6 +18,7 @@ body::before {
   background-image: linear-gradient(rgba(3, 5, 14, 0.48), rgba(3, 5, 14, 0.48)), var(--scene-wallpaper);
   background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
   content: "";
   pointer-events: none;
 }
