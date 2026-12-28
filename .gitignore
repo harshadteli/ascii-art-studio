@@ -1,0 +1,22 @@
+# Generated portrait can contain your private photo.
+my-portrait.js
+
+# Local photos used with tools/embed-photo.js (root of the project only).
+/*.jpg
+/*.jpeg
+/*.png
+/*.webp
+/*.gif
+/*.heic
+
+# Operating system and editor files.
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Node.js dependencies and logs.
+node_modules/
+npm-debug.log*
+yarn-debug.log*
