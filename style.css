@@ -1,5 +1,9 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+:root {
+  --scene-wallpaper: url("https://i.pinimg.com/originals/a8/5b/d3/a85bd3b49927ee9f9f8afec4d0a8f5a9.gif");
+}
+
 html, body {
   height: 100%;
   overflow: hidden;
@@ -7,37 +11,115 @@ html, body {
   touch-action: none;
   user-select: none;
 }
-body[data-theme="paper"] { background: #f2f2f2; }
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background-image: linear-gradient(rgba(3, 5, 14, 0.48), rgba(3, 5, 14, 0.48)), var(--scene-wallpaper);
+  background-position: center;
+  background-size: cover;
+  content: "";
+  pointer-events: none;
+}
+body[data-theme="paper"] { background-color: #f2f2f2; }
+body[data-theme="paper"]::before {
+  background-image: linear-gradient(rgba(242, 242, 242, 0.48), rgba(242, 242, 242, 0.48)), var(--scene-wallpaper);
+}
 
-#portrait { position: fixed; inset: 0; display: block; cursor: crosshair; }
+#portrait { position: fixed; z-index: 1; inset: 0; display: block; cursor: crosshair; }
 
 #welcome {
   position: fixed;
+  z-index: 2;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
+  padding: 24px max(16px, env(safe-area-inset-left));
   text-align: center;
   font: 15px/1.6 ui-monospace, Menlo, monospace;
-  color: #e9e9e9;
+  color: #d7e8eb;
 }
 #welcome[hidden], #toast[hidden] { display: none; }
-#welcome h1 { font-size: 28px; letter-spacing: 0.08em; }
-#welcome .small { color: #888; font-size: 13px; }
-.button {
-  margin-top: 8px;
-  padding: 10px 22px;
-  border: 1px solid #e9e9e9;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+#welcome h1 {
+  color: #f3fcff;
+  font-size: clamp(26px, 5vw, 38px);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 24px rgba(70, 239, 255, 0.2);
 }
-.button:hover { background: #e9e9e9; color: #000; }
+.title-accent {
+  color: #66f4ff;
+  text-shadow: 0 0 10px rgba(74, 238, 255, 0.8), 0 0 30px rgba(74, 238, 255, 0.35);
+}
+#welcome > p:not(.small) { max-width: 560px; }
+#welcome .small { color: #8ca9ae; font-size: 13px; }
+#welcome .small span { color: #bd83ff; }
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid #71f4ff;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #72f3ff, #a3ffd6);
+  box-shadow: 0 0 18px rgba(75, 235, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  color: #061316;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+#picker {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.button-icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid rgba(6, 19, 22, 0.4);
+  border-radius: 50%;
+  font-size: 14px;
+}
+.button:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.2);
+  box-shadow: 0 0 28px rgba(75, 235, 255, 0.55), 0 0 48px rgba(163, 108, 255, 0.18);
+}
+.button:focus-within {
+  outline: 2px solid #d5a5ff;
+  outline-offset: 4px;
+}
+body[data-theme="paper"] #welcome { color: #35474a; }
+body[data-theme="paper"] #welcome h1 { color: #172528; }
+body[data-theme="paper"] #welcome .small { color: #536d71; }
+
+@media (max-width: 480px) {
+  #welcome { gap: 12px; }
+  #welcome h1 { letter-spacing: 0.04em; }
+  #welcome > p:not(.small) { font-size: 14px; }
+  #welcome br { display: none; }
+  .button { min-height: 46px; padding: 11px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}
 
 #toast {
   position: fixed;
+  z-index: 4;
   left: 50%;
   bottom: max(72px, calc(env(safe-area-inset-bottom) + 60px));
   transform: translateX(-50%);
@@ -52,7 +134,7 @@ body[data-theme="paper"] { background: #f2f2f2; }
 
 .copyright {
   position: fixed;
-  z-index: 2;
+  z-index: 3;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(14px, env(safe-area-inset-bottom));
   left: max(16px, env(safe-area-inset-left));
